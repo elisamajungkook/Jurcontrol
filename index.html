@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>JurControl</title>
+
+<!-- LINK PARA O CSS -->
+<link rel="stylesheet" href="style.css" />
+
+</head>
+<body>
+
+    <!-- LOGIN -->
+    <div class="container" id="loginBox">
+        <h1><strong>JurControl</strong></h1>
+        <h2>Acesso</h2>
+
+        <label for="roleSelect">Entrar como</label>
+        <select id="roleSelect">
+            <option value="cliente">Cliente</option>
+            <option value="advogado">Advogado</option>
+        </select>
+
+        <div id="clienteLogin">
+            <label for="cpf">CPF (demo)</label>
+            <input id="cpf" type="text" placeholder="123.456.789-00" />
+            <label for="senhaCliente">Senha</label>
+            <input id="senhaCliente" type="password" placeholder="senha do cliente" />
+        </div>
+
+        <div id="advLogin" class="hidden">
+            <label for="oab">Registro OAB (demo)</label>
+            <input id="oab" type="text" placeholder="OAB 000000" />
+            <label for="senhaAdv">Senha</label>
+            <input id="senhaAdv" type="password" placeholder="senha do advogado" />
+        </div>
+
+        <button id="loginBtn">Entrar</button>
+        <small class="muted">Cliente demo: CPF 12345678900 / cliente123</small><br>
+        <small class="muted">Advogado demo: OAB 000000 / adv123</small>
+    </div>
+
+    <!-- ÁREA DO CLIENTE -->
+    <div class="container hidden" id="clienteArea">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <h2 style="text-align:left;margin:0">Área do Cliente</h2>
+            <button class="secondary small" id="voltarClienteBtn">← Voltar</button>
+        </div>
+
+        <div class="perfil-box" id="advogadoInfoCliente">
+            <h3>Seu Advogado</h3>
+            <p><strong id="advNomeCliente">Dr. Marcos Fictício</strong></p>
+            <p class="muted"><strong>OAB:</strong> <span id="advOABCliente">000000-PE</span></p>
+            <p class="muted"><strong>Email:</strong> <span id="advEmailCliente">marcosficticio@jurcontrol.com</span></p>
+            <p class="muted"><strong>Telefone:</strong> <span id="advTelCliente">(81) 99999-9999</span></p>
+        </div>
+
+        <div class="processo-box" id="processoInfoCliente">
+            <h3>📄 Seu Processo</h3>
+            <p><strong>Nº do Processo:</strong> <span id="procNumeroCliente">2025.0001.9988-PE</span></p>
+            <p><strong>Resumo:</strong> <span id="procResumoCliente">Ação de indenização por danos morais.</span></p>
+            <p><strong>Parte Contrária:</strong> <span id="procParteCliente">Empresa XPTO S/A</span></p>
+            <p><strong>Status:</strong> <span id="procStatusCliente">Em andamento</span> <span class="badge">Alta</span></p>
+            <p><strong>Fase:</strong> <span id="procFaseCliente">Fase de instrução</span></p>
+            <p><strong>Última atualização:</strong> <span id="procAtualCliente">12/02/2025</span></p>
+        </div>
+
+        <button id="exportarPDFBtn">Exportar PDF do Processo</button>
+        <button id="contatarAdvBtn">Enviar mensagem ao advogado</button>
+    </div>
+
+    <!-- ÁREA DO ADVOGADO -->
+    <div class="container hidden" id="advArea">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h2 style="text-align:left;margin:0">Painel do Advogado</h2>
+            <button class="secondary small" id="voltarAdvBtn">← Voltar</button>
+        </div>
+
+        <div class="perfil-box">
+            <h3>Seu Perfil</h3>
+            <p><strong id="advNomePainel">Dr. Marcos Fictício</strong></p>
+            <p class="muted"><strong>OAB:</strong> <span id="advOABPainel">000000-PE</span></p>
+            <p class="muted"><strong>Especialidade:</strong> Direito Civil</p>
+            <p class="muted"><strong>Casos ativos:</strong> <span id="advCasosPainel">12</span></p>
+        </div>
+
+        <div class="processo-box">
+            <h3>📂 Processo do Cliente</h3>
+            <p><strong>Cliente:</strong> <span id="procClienteAdv">João da Silva</span></p>
+            <p><strong>Processo:</strong> <span id="procNumeroAdv">2025.0001.9988-PE</span></p>
+            <p><strong>Resumo:</strong> <span id="procResumoAdv">Ação de indenização por danos morais.</span></p>
+            <p><strong>Status:</strong> <span id="procStatusAdv">Aguardando manifestação</span></p>
+            <p><strong>Prioridade:</strong> <span id="procPrioridadeAdv">Alta</span></p>
+            <p><strong>Última atualização:</strong> <span id="procAtualAdv">12/02/2025</span></p>
+        </div>
+
+        <button id="novoEventoBtn">Adicionar evento</button>
+    </div>
+
+<!-- LINK PARA O JS -->
+<script src="script.js"></script>
+
+</body>
+</html>
